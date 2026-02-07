@@ -1,0 +1,144 @@
+{
+  "categories": {
+    "동물": {
+      "ko": ["귀여운동물", "동물캐릭터", "펫일러스트", "동물아이콘", "애니멀아트"],
+      "en": ["cute animal", "animal character", "pet illustration", "animal icon", "animal art"]
+    },
+    "음식": {
+      "ko": ["음식일러스트", "푸드아트", "맛있는음식", "음식아이콘", "요리그래픽"],
+      "en": ["food illustration", "food art", "delicious food", "food icon", "cooking graphic"]
+    },
+    "캐릭터": {
+      "ko": ["캐릭터디자인", "게임캐릭터", "미니캐릭터", "캐릭터일러스트", "오리지널캐릭터"],
+      "en": ["character design", "game character", "mini character", "character illustration", "original character"]
+    },
+    "자연": {
+      "ko": ["자연풍경", "나무일러스트", "꽃그래픽", "풍경아트", "자연아이콘"],
+      "en": ["nature landscape", "tree illustration", "flower graphic", "landscape art", "nature icon"]
+    },
+    "아이콘": {
+      "ko": ["UI아이콘", "앱아이콘", "웹아이콘", "미니아이콘", "인터페이스아이콘"],
+      "en": ["UI icon", "app icon", "web icon", "mini icon", "interface icon"]
+    },
+    "우주": {
+      "ko": ["우주일러스트", "행성아트", "별그래픽", "은하계", "우주선"],
+      "en": ["space illustration", "planet art", "star graphic", "galaxy", "spaceship"]
+    },
+    "건물": {
+      "ko": ["건물일러스트", "건축아트", "집그래픽", "도시풍경", "빌딩아이콘"],
+      "en": ["building illustration", "architecture art", "house graphic", "cityscape", "building icon"]
+    },
+    "탈것": {
+      "ko": ["자동차일러스트", "탈것아이콘", "교통수단", "비행기그래픽", "배아트"],
+      "en": ["car illustration", "vehicle icon", "transportation", "airplane graphic", "ship art"]
+    },
+    "판타지": {
+      "ko": ["판타지아트", "마법일러스트", "드래곤그래픽", "요정캐릭터", "중세판타지"],
+      "en": ["fantasy art", "magic illustration", "dragon graphic", "fairy character", "medieval fantasy"]
+    },
+    "일상": {
+      "ko": ["일상아이콘", "생활용품", "일상소품", "라이프스타일", "데일리아이콘"],
+      "en": ["daily icon", "household items", "daily props", "lifestyle", "daily icon"]
+    },
+    "기본": {
+      "ko": ["일러스트", "그래픽아트", "디지털아트", "아트워크", "디자인소스"],
+      "en": ["illustration", "graphic art", "digital art", "artwork", "design source"]
+    }
+  },
+  "style_keywords": {
+    "ko": ["픽셀아트", "도트그래픽", "8비트", "레트로게임", "도트일러스트"],
+    "en": ["pixel art", "dot graphic", "8-bit", "retro game", "dot illustration"]
+  },
+  "palette_keywords": {
+    "pastel": {
+      "ko": ["파스텔톤", "파스텔컬러", "부드러운색감", "연한색상", "파스텔팔레트"],
+      "en": ["pastel tone", "pastel color", "soft palette", "light color", "pastel palette"]
+    },
+    "retro": {
+      "ko": ["레트로컬러", "빈티지색감", "복고풍색상", "클래식팔레트", "올드스쿨"],
+      "en": ["retro color", "vintage palette", "classic color", "old school", "retro palette"]
+    },
+    "neon": {
+      "ko": ["네온컬러", "형광색상", "비비드톤", "사이버펑크", "글로우컬러"],
+      "en": ["neon color", "fluorescent", "vivid tone", "cyberpunk", "glow color"]
+    },
+    "mono": {
+      "ko": ["모노톤", "흑백", "그레이스케일", "모노크롬", "미니멀컬러"],
+      "en": ["monotone", "black and white", "grayscale", "monochrome", "minimal color"]
+    },
+    "warm": {
+      "ko": ["따뜻한색감", "웜톤", "따뜻한팔레트", "오렌지톤", "가을색상"],
+      "en": ["warm palette", "warm tone", "warm colors", "orange tone", "autumn colors"]
+    },
+    "cool": {
+      "ko": ["차가운색감", "쿨톤", "시원한팔레트", "블루톤", "겨울색상"],
+      "en": ["cool palette", "cool tone", "cool colors", "blue tone", "winter colors"]
+    },
+    "default": {
+      "ko": ["컬러풀", "다채로운색상", "밝은색감", "선명한팔레트", "생동감있는"],
+      "en": ["colorful", "vibrant colors", "bright palette", "vivid palette", "lively"]
+    }
+  },
+  "emotion_keywords": {
+    "pastel": {
+      "ko": ["몽환적인", "부드러운", "포근한", "감성적인", "로맨틱한"],
+      "en": ["dreamy", "soft", "cozy", "emotional", "romantic"]
+    },
+    "retro": {
+      "ko": ["향수어린", "복고풍의", "클래식한", "빈티지감성", "추억의"],
+      "en": ["nostalgic", "retro style", "classic", "vintage feel", "memorable"]
+    },
+    "neon": {
+      "ko": ["강렬한", "에너지넘치는", "미래적인", "역동적인", "화려한"],
+      "en": ["intense", "energetic", "futuristic", "dynamic", "gorgeous"]
+    },
+    "mono": {
+      "ko": ["차분한", "세련된", "미니멀한", "깔끔한", "모던한"],
+      "en": ["calm", "sophisticated", "minimal", "clean", "modern"]
+    },
+    "warm": {
+      "ko": ["따뜻한", "편안한", "아늑한", "정감있는", "온화한"],
+      "en": ["warm", "comfortable", "cozy", "friendly", "gentle"]
+    },
+    "cool": {
+      "ko": ["시원한", "청량한", "상쾌한", "깨끗한", "투명한"],
+      "en": ["cool", "refreshing", "crisp", "clean", "transparent"]
+    },
+    "default": {
+      "ko": ["귀여운", "사랑스러운", "즐거운", "행복한", "유쾌한"],
+      "en": ["cute", "lovely", "joyful", "happy", "cheerful"]
+    }
+  },
+  "usage_keywords": {
+    "small": {
+      "ko": ["아이콘용", "프로필이미지", "이모티콘", "스티커소스", "뱃지디자인"],
+      "en": ["for icon", "profile image", "emoticon", "sticker source", "badge design"]
+    },
+    "medium": {
+      "ko": ["SNS콘텐츠", "블로그이미지", "웹디자인소스", "카드뉴스", "썸네일"],
+      "en": ["SNS content", "blog image", "web design source", "card news", "thumbnail"]
+    },
+    "large": {
+      "ko": ["배경이미지", "포스터소스", "월페이퍼", "프린트용", "대형출력"],
+      "en": ["background image", "poster source", "wallpaper", "for print", "large format"]
+    },
+    "default": {
+      "ko": ["디자인소스", "상업용이미지", "크리에이티브소스", "디지털에셋", "그래픽소스"],
+      "en": ["design source", "commercial image", "creative source", "digital asset", "graphic source"]
+    }
+  },
+  "season_keywords": {
+    "ko": ["트렌디한", "인기디자인", "베스트셀러", "신규디자인", "한정판"],
+    "en": ["trendy", "popular design", "bestseller", "new design", "limited edition"]
+  },
+  "platform_keywords": {
+    "miricanvas": {
+      "ko": ["미리캔버스", "미리캔버스소스", "미리캔버스디자인"],
+      "en": ["miricanvas", "miricanvas source", "miricanvas design"]
+    },
+    "cloudpick": {
+      "ko": ["클라우드픽", "클라우드픽소스", "스톡이미지"],
+      "en": ["cloudpick", "cloudpick source", "stock image"]
+    }
+  }
+}
