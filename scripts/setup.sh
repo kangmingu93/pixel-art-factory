@@ -58,14 +58,25 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_ROOT"
 
-# Python 확인
-if ! command -v python3 &> /dev/null; then
-    print_error "Python3가 설치되어 있지 않습니다."
-    exit 1
-fi
+MIN_PYTHON_MINOR=10
+VENV_PYTHON=".venv/bin/python"
+INSTALL_LOG="$(mktemp -t pixel-factory-setup)"
 
-PYTHON_VERSION=$(python3 --version 2>&1 | awk '{print $2}')
-echo -e "Python 버전: ${CYAN}$PYTHON_VERSION${NC}"
+# 주어진 인터프리터가 Python 3.10 이상인지 확인
+is_supported_python() {
+    "$1" -c "import sys; sys.exit(0 if sys.version_info >= (3, $MIN_PYTHON_MINOR) else 1)" &> /dev/null
+}
+
+# 3.10 이상인 python 실행 파일을 찾는다 (시스템 python3가 3.9인 macOS 대응)
+find_python() {
+    for candidate in python3.13 python3.12 python3.11 python3.10 python3; do
+        if command -v "$candidate" &> /dev/null && is_supported_python "$candidate"; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
 
 # 가상환경 생성
 if [ "$FORCE" = true ] && [ -d ".venv" ]; then
@@ -73,21 +84,44 @@ if [ "$FORCE" = true ] && [ -d ".venv" ]; then
     rm -rf .venv
 fi
 
+if [ -d ".venv" ] && ! is_supported_python "$VENV_PYTHON"; then
+    print_error "기존 .venv의 Python이 3.$MIN_PYTHON_MINOR 미만이거나 손상되었습니다. --force로 재설치하세요."
+    exit 1
+fi
+
 if [ ! -d ".venv" ]; then
     echo "🔧 가상환경 생성 중..."
-    python3 -m venv .venv
+    if PYTHON_BIN=$(find_python); then
+        "$PYTHON_BIN" -m venv .venv
+    elif command -v uv &> /dev/null; then
+        uv venv --python "3.12" .venv
+    else
+        print_error "Python 3.$MIN_PYTHON_MINOR 이상이 필요합니다. (현재 python3: $(python3 --version 2>&1 || echo '없음'))"
+        echo "  설치: brew install python@3.12  또는  brew install uv"
+        exit 1
+    fi
     print_success "가상환경 생성 완료"
 else
     print_success "가상환경이 이미 존재합니다"
 fi
 
-# 가상환경 활성화
-source .venv/bin/activate
+PYTHON_VERSION=$("$VENV_PYTHON" --version 2>&1 | awk '{print $2}')
+echo -e "Python 버전: ${CYAN}$PYTHON_VERSION${NC}"
 
-# 의존성 설치
+# 의존성 설치 (uv로 만든 venv에는 pip이 없으므로 uv 우선, 실패 시 로그 출력)
 echo "📦 의존성 설치 중..."
-pip install --upgrade pip > /dev/null 2>&1
-pip install -e ".[dev]" > /dev/null 2>&1
+if command -v uv &> /dev/null; then
+    INSTALL_CMD=(uv pip install --python "$VENV_PYTHON" -e ".[dev]")
+else
+    "$VENV_PYTHON" -m pip install --upgrade pip > "$INSTALL_LOG" 2>&1 || true
+    INSTALL_CMD=("$VENV_PYTHON" -m pip install -e ".[dev]")
+fi
+
+if ! "${INSTALL_CMD[@]}" >> "$INSTALL_LOG" 2>&1; then
+    print_error "의존성 설치 실패. 로그:"
+    tail -n 20 "$INSTALL_LOG"
+    exit 1
+fi
 print_success "의존성 설치 완료"
 
 # 디렉토리 구조 생성
